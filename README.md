@@ -13,7 +13,7 @@ deployed directly to Cloudflare Pages, GitHub Pages, or Vercel.
 - Training & Enablement
 - Tech Stack grouped into category cards
 - Education
-- Contact form (direct send via Cloudflare Pages Function + Email Sending)
+- Contact form (Formspree endpoint, no backend code required)
 
 ## Preview locally
 
@@ -37,13 +37,9 @@ Then visit http://localhost:8080.
    - **Build command:** *(leave empty)*
    - **Build output directory:** `/`
 5. Click **Save and Deploy**. Every push to `main` then triggers an automatic deploy.
-6. In **Settings → Functions**, add bindings for contact email:
-   - **Email binding:** `EMAIL` (send_email binding)
-   - **Environment variable:** `CONTACT_TO=tanmoycuat@gmail.com`
-   - **Environment variable:** `CONTACT_FROM=<verified@your-domain>`
-
-The contact form posts to `/api/contact`, and the Pages Function at
-`functions/api/contact.js` sends mail through Cloudflare Email Sending.
+6. The contact form is wired to Formspree at
+   `https://formspree.io/f/xvkrrgva`, so no Cloudflare Function setup is
+   needed for submissions.
 
 Security and caching headers are configured in [`_headers`](./_headers).
 
