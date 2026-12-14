@@ -180,19 +180,36 @@ function wireProjectFilters() {
 renderProjects();
 wireProjectFilters();
 
-// Contact form -> opens a pre-filled email (static site, no backend).
+// Contact form -> direct submit to Cloudflare Pages Function.
 const contactForm = document.querySelector(".contact-form");
 if (contactForm) {
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    const status = contactForm.querySelector(".form-status");
+    if (submitButton) submitButton.disabled = true;
+    if (status) status.textContent = "Sending…";
+
     const data = new FormData(contactForm);
     const name = (data.get("name") || "").toString().trim();
     const email = (data.get("email") || "").toString().trim();
     const message = (data.get("message") || "").toString().trim();
-    const subject = encodeURIComponent(`Portfolio enquiry from ${name || "a visitor"}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
-    const status = contactForm.querySelector(".form-status");
-    window.location.href = `mailto:tanmoycuat@gmail.com?subject=${subject}&body=${body}`;
-    if (status) status.textContent = "Opening your email app…";
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Unable to send message.");
+
+      contactForm.reset();
+      if (status) status.textContent = "Thanks — your message was sent.";
+    } catch (error) {
+      if (status) status.textContent = error.message || "Something went wrong. Please try again.";
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
   });
 }

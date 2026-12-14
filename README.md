@@ -13,7 +13,7 @@ deployed directly to Cloudflare Pages, GitHub Pages, or Vercel.
 - Training & Enablement
 - Tech Stack grouped into category cards
 - Education
-- Contact form (opens a pre-filled email — no backend required)
+- Contact form (direct send via Cloudflare Pages Function + Email Sending)
 
 ## Preview locally
 
@@ -37,6 +37,13 @@ Then visit http://localhost:8080.
    - **Build command:** *(leave empty)*
    - **Build output directory:** `/`
 5. Click **Save and Deploy**. Every push to `main` then triggers an automatic deploy.
+6. In **Settings → Functions**, add bindings for contact email:
+   - **Email binding:** `EMAIL` (send_email binding)
+   - **Environment variable:** `CONTACT_TO=tanmoycuat@gmail.com`
+   - **Environment variable:** `CONTACT_FROM=<verified@your-domain>`
+
+The contact form posts to `/api/contact`, and the Pages Function at
+`functions/api/contact.js` sends mail through Cloudflare Email Sending.
 
 Security and caching headers are configured in [`_headers`](./_headers).
 
