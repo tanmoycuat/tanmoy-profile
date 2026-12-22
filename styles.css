@@ -341,7 +341,7 @@ h1 {
 
 .about-content, .timeline, .project-list, .expertise-grid, .cv-layout,
 .project-filters, .project-grid, .impact-strip, .training-content, .stack-grid,
-.recognition-content { grid-column: 3; }
+.recognition-content, .badges-content { grid-column: 3; }
 
 .about-content > p { max-width: 47rem; color: var(--cp-text-muted); }
 .about-content .lead { margin-top: 0; color: var(--cp-text); font-size: clamp(1.35rem, 2.2vw, 2rem); line-height: 1.35; }
@@ -431,7 +431,7 @@ h1 {
   .section { grid-template-columns: 3rem 1fr; }
   .section-heading { grid-column: 2; }
   .about-content, .timeline, .project-list, .expertise-grid, .cv-layout, .impact-strip,
-  .project-filters, .project-grid, .training-content, .stack-grid, .recognition-content { grid-column: 2; }
+  .project-filters, .project-grid, .training-content, .stack-grid, .recognition-content, .badges-content { grid-column: 2; }
   .section-heading { margin-bottom: 2rem; }
   .project { grid-template-columns: 2rem 1fr; }
   .project-tags { grid-column: 2; flex-direction: row; flex-wrap: wrap; }
@@ -483,7 +483,7 @@ h1 {
   .scroll-cue { margin-top: 3rem; }
   .section { width: 92%; grid-template-columns: 1fr; gap: 0; }
   .section-number, .section-heading, .about-content, .timeline, .project-list, .expertise-grid, .cv-layout, .impact-strip,
-  .project-filters, .project-grid, .training-content, .stack-grid, .recognition-content { grid-column: 1; }
+  .project-filters, .project-grid, .training-content, .stack-grid, .recognition-content, .badges-content { grid-column: 1; }
   .section-number { margin-bottom: 1rem; }
   .principles { grid-template-columns: 1fr; }
   .timeline-item { grid-template-columns: 1fr; gap: 0.75rem; }
@@ -658,6 +658,89 @@ h1 {
   font-size: 0.9rem;
 }
 
+/* Badges */
+.badges-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.badges-stats div {
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--cp-border);
+  background: var(--cp-surface);
+  display: flex;
+  flex-direction: column;
+}
+.badges-stats strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.2rem, 2.6vw, 1.9rem);
+  font-weight: 400;
+}
+.badges-stats span { color: var(--cp-text-muted); font-size: 0.85rem; }
+
+.badges-header {
+  margin: 0.5rem 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.badges-header h3 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+}
+.badges-wallet { min-height: 2.75rem; padding-inline: 1.1rem; gap: 0.8rem; }
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.badge-card {
+  padding: 1.3rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--cp-border);
+  background: var(--cp-surface);
+  display: grid;
+  grid-template-columns: 4.25rem 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+.badge-mark {
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--cp-surface-soft);
+  border: 1px solid var(--cp-border);
+  color: var(--cp-accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.badge-copy h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.25;
+}
+.badge-issuer {
+  margin: 0.25rem 0 0.55rem;
+  color: var(--cp-text-muted);
+  font-size: 0.92rem;
+}
+.badge-link {
+  color: var(--cp-accent);
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.badge-link:hover, .badge-link:focus-visible { border-color: var(--cp-accent); }
+
 /* Stack grid */
 .stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .stack-card {
@@ -715,6 +798,8 @@ h1 {
 
 @media (max-width: 860px) {
   .project-grid { grid-template-columns: 1fr; }
+  .badges-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .badges-grid { grid-template-columns: 1fr; }
   .stack-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
   .flip-card { width: min(80vw, 20rem); }

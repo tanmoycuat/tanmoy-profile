@@ -11,6 +11,7 @@ deployed directly to Cloudflare Pages, GitHub Pages, or Vercel.
 - Experience timeline
 - Filterable Projects grid (All / AI Agents / Data Platform / Automation / Document Intelligence)
 - Training & Enablement
+- Credly badges snapshot with badge highlights and recent badges
 - Tech Stack grouped into category cards
 - Education
 - Contact form (Formspree endpoint, no backend code required)
@@ -55,7 +56,7 @@ Import the repository, framework preset **Other**, no build command or output di
 
 - Copy, stack, education: `index.html`
 - Visual design: `styles.css`
-- Interactions (flip card, filters, rotating text, form): `script.js`
+- Interactions (flip card, filters, rotating text, badges, form): `script.js`
 
 ### Add a project later
 
@@ -77,3 +78,9 @@ Filter pills appear automatically for every category used by at least one
 project. To introduce a brand-new category, add a key/label to the
 `CATEGORIES` map above the array, then reference that key in a project's
 `categories`.
+
+### Update badges later
+
+Recent badges are generated from the `BADGES` array in
+[`script.js`](./script.js). Update `title`, `issuer`, and `credentialUrl` for
+each badge to keep this section current.

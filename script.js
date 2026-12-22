@@ -126,8 +126,22 @@ const PROJECTS = [
   },
 ];
 
+const BADGES = [
+  {
+    title: "Generative AI Leader Certification",
+    issuer: "Google Cloud",
+    credentialUrl: "https://www.credly.com/earner/dashboard/home",
+  },
+  {
+    title: "Microsoft Pro Badge: GitHub Copilot",
+    issuer: "Microsoft",
+    credentialUrl: "https://www.credly.com/earner/dashboard/home",
+  },
+];
+
 const filtersContainer = document.querySelector(".project-filters");
 const projectGrid = document.querySelector(".project-grid");
+const badgesGrid = document.querySelector(".badges-grid");
 
 function renderProjects() {
   if (!projectGrid) return;
@@ -177,5 +191,47 @@ function wireProjectFilters() {
   });
 }
 
+function getBadgeInitials(title) {
+  return title
+    .split(" ")
+    .filter((word) => word && !["and", "the", "for", "to", "of"].includes(word.toLowerCase()))
+    .slice(0, 3)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+}
+
+function renderBadges() {
+  if (!badgesGrid) return;
+  badgesGrid.innerHTML = BADGES.map((badge) => `
+      <article class="badge-card">
+        <div class="badge-mark" aria-hidden="true">${getBadgeInitials(badge.title)}</div>
+        <div class="badge-copy">
+          <h3>${badge.title}</h3>
+          <p class="badge-issuer">${badge.issuer}</p>
+          <a class="badge-link" href="${badge.credentialUrl}" target="_blank" rel="noreferrer">View on Credly <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    `).join("");
+}
+
 renderProjects();
 wireProjectFilters();
+renderBadges();
+
+// Contact form -> opens a pre-filled email (static site, no backend).
+const contactForm = document.querySelector(".contact-form");
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(contactForm);
+    const name = (data.get("name") || "").toString().trim();
+    const email = (data.get("email") || "").toString().trim();
+    const message = (data.get("message") || "").toString().trim();
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name || "a visitor"}`);
+    const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
+    const status = contactForm.querySelector(".form-status");
+    window.location.href = `mailto:tanmoycuat@gmail.com?subject=${subject}&body=${body}`;
+    if (status) status.textContent = "Opening your email app…";
+  });
+}
