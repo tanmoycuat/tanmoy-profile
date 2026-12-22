@@ -130,11 +130,15 @@ const BADGES = [
   {
     title: "Generative AI Leader Certification",
     issuer: "Google Cloud",
+    imageSrc: "assets/badge-google-generative-ai-leader.png",
+    imageAlt: "Google Cloud Generative AI Leader certification badge",
     credentialUrl: "https://www.credly.com/earner/dashboard/home",
   },
   {
     title: "Microsoft Pro Badge: GitHub Copilot",
     issuer: "Microsoft",
+    imageSrc: "assets/badge-github-copilot-pro.png",
+    imageAlt: "GitHub Copilot Pro Badge proficient badge",
     credentialUrl: "https://www.credly.com/earner/dashboard/home",
   },
 ];
@@ -191,21 +195,13 @@ function wireProjectFilters() {
   });
 }
 
-function getBadgeInitials(title) {
-  return title
-    .split(" ")
-    .filter((word) => word && !["and", "the", "for", "to", "of"].includes(word.toLowerCase()))
-    .slice(0, 3)
-    .map((word) => word[0])
-    .join("")
-    .toUpperCase();
-}
-
 function renderBadges() {
   if (!badgesGrid) return;
   badgesGrid.innerHTML = BADGES.map((badge) => `
       <article class="badge-card">
-        <div class="badge-mark" aria-hidden="true">${getBadgeInitials(badge.title)}</div>
+        <div class="badge-mark">
+          <img class="badge-logo" src="${badge.imageSrc}" alt="${badge.imageAlt}" loading="lazy" decoding="async">
+        </div>
         <div class="badge-copy">
           <h3>${badge.title}</h3>
           <p class="badge-issuer">${badge.issuer}</p>

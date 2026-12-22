@@ -82,5 +82,5 @@ project. To introduce a brand-new category, add a key/label to the
 ### Update badges later
 
 Recent badges are generated from the `BADGES` array in
-[`script.js`](./script.js). Update `title`, `issuer`, and `credentialUrl` for
-each badge to keep this section current.
+[`script.js`](./script.js). Update `title`, `issuer`, `imageSrc`, `imageAlt`,
+and `credentialUrl` for each badge to keep this section current.
