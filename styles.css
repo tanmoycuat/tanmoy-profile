@@ -819,6 +819,11 @@ html[data-theme="dark"] .tech-logo {
 .recognition-awards { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .recognition-awards span { padding: 0.5rem 1rem; border-radius: 999px; background: var(--cp-accent-soft); color: var(--cp-accent); font-size: 0.85rem; font-weight: 600; }
 
+.section-blog-intro {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
 .section-blog-intro h1 {
   max-width: 18ch;
   margin-bottom: 1rem;
@@ -833,7 +838,39 @@ html[data-theme="dark"] .tech-logo {
   font-size: 1.05rem;
 }
 
-.blog-intro-meta { align-self: end; }
+.blog-intro-meta {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.blog-intro-panel {
+  padding: 1.1rem 1.2rem;
+  border-radius: 1rem;
+  border: 1px solid var(--cp-border);
+  background: var(--cp-surface);
+}
+
+.blog-intro-panel h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.05rem;
+}
+
+.blog-intro-panel p {
+  margin: 0 0 0.55rem;
+  color: var(--cp-text-muted);
+}
+
+.blog-intro-panel ul {
+  margin: 0;
+  padding-left: 1rem;
+  color: var(--cp-text-muted);
+}
+
+.blog-intro-panel li + li {
+  margin-top: 0.35rem;
+}
 
 .blog-feed {
   display: flex;
@@ -938,6 +975,7 @@ html[data-theme="dark"] .tech-logo {
   .recognition-stats { grid-template-columns: 1fr; }
   .testimonials { grid-template-columns: 1fr; }
   .blog-post-grid { grid-template-columns: 1fr; }
+  .section-blog-intro { padding-top: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
