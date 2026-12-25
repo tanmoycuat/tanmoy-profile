@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Blog posts by Tanmoy Santra, including dated entries and support for article, audio, and video posts.">
+  <meta name="theme-color" content="#f7f4ef">
+  <meta property="og:title" content="Tanmoy Santra | Blog">
+  <meta property="og:description" content="Posts from 2016 onward, with support for article, audio, and video formats.">
+  <meta property="og:type" content="website">
+  <title>Tanmoy Santra | Blog</title>
+  <script>
+    document.documentElement.setAttribute("data-theme", "light");
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b11f4b'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='14' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ETS%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html#top" aria-label="Tanmoy Santra, home">
+      <span class="brand-mark" aria-hidden="true">TS</span>
+      <span>Tanmoy Santra</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+      <span class="sr-only">Open navigation</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+      <a href="index.html#about">About</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="blog.html" aria-current="page">Blog</a>
+      <a href="index.html#badges">Badges</a>
+      <a href="index.html#contact" class="nav-contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="top" class="section section-blog-intro" aria-labelledby="blog-title">
+      <div class="section-number">01</div>
+      <div class="section-heading reveal">
+        <p class="eyebrow">Blog</p>
+        <h1 id="blog-title">Notes from the field — data, analytics, and AI.</h1>
+        <p class="blog-intro-copy">This page starts with dated 2016 posts and is ready for future article, audio, and video entries.</p>
+      </div>
+      <div class="blog-intro-meta reveal">
+        <a class="button button-ghost" href="https://huggingface.co/tanmoycuat" target="_blank" rel="noreferrer">Hugging Face profile <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section section-blog" aria-labelledby="blog-feed-title">
+      <div class="section-number">02</div>
+      <div class="section-heading reveal">
+        <p class="eyebrow">Posts</p>
+        <h2 id="blog-feed-title">2016 archive and onward</h2>
+      </div>
+      <div id="blog-feed" class="blog-feed reveal" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Tanmoy Santra</p>
+    <p>Stockholm, Sweden</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="https://www.linkedin.com/in/tanmoysantra/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/tanmoycuat" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://huggingface.co/tanmoycuat" target="_blank" rel="noreferrer">Hugging Face</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="blog.js"></script>
+</body>
+</html>

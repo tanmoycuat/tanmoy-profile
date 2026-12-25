@@ -10,6 +10,7 @@ deployed directly to Cloudflare Pages, GitHub Pages, or Vercel.
 - About and principles
 - Experience timeline
 - Filterable Projects grid (All / AI Agents / Data Platform / Automation / Document Intelligence)
+- Blog page with 2016-dated posts and support for article/audio/video entries
 - Training & Enablement
 - Credly badges snapshot with badge highlights and recent badges
 - Tech Stack grouped into category cards
@@ -54,7 +55,9 @@ Import the repository, framework preset **Other**, no build command or output di
 
 ## Update content
 
-- Copy, stack, education: `index.html`
+- Main page copy, stack, education, links: `index.html`
+- Blog page structure: `blog.html`
+- Blog posts and formats (article/audio/video): `blog.js`
 - Visual design: `styles.css`
 - Interactions (flip card, filters, rotating text, badges, form): `script.js`
 
