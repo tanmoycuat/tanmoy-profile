@@ -758,7 +758,26 @@ h1 {
 .stack-card h3 { margin: 0 0 0.25rem; font-size: 1.2rem; }
 .stack-card > p { margin: 0 0 1rem; color: var(--cp-text-muted); font-size: 0.9rem; }
 .stack-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.stack-items span { padding: 0.3rem 0.7rem; border-radius: 0.5rem; background: var(--cp-surface-soft); font-size: 0.8rem; font-weight: 600; }
+.stack-items span {
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.5rem;
+  background: var(--cp-surface-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+.tech-logo {
+  width: 0.9rem;
+  height: 0.9rem;
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+html[data-theme="dark"] .tech-logo {
+  filter: invert(1) brightness(1.15);
+}
 
 /* Contact */
 .contact-grid { width: min(92rem, 100%); margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
