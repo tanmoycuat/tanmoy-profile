@@ -358,6 +358,12 @@ h1 {
 .timeline-item h3 { margin: 0; font-size: clamp(1.3rem, 2vw, 1.8rem); }
 .timeline-company { margin: 0.25rem 0 1rem; font-weight: 600; }
 .timeline-item div > p:last-child { max-width: 44rem; margin-bottom: 0; color: var(--cp-text-muted); }
+.certification-list {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  color: var(--cp-text-muted);
+}
+.certification-list li { margin-bottom: 0.4rem; }
 
 .section-work { position: relative; }
 .project-list { border-top: 1px solid var(--cp-border-strong); }
@@ -872,6 +878,14 @@ h1 {
   width: 100%;
   max-height: 16rem;
   margin: 0 0 0.9rem;
+}
+
+.blog-media-embed {
+  border: 0;
+  border-radius: 0.75rem;
+  aspect-ratio: 16 / 9;
+  max-height: none;
+  background: #000;
 }
 
 .blog-media-placeholder {
