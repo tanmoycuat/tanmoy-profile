@@ -214,20 +214,3 @@ function renderBadges() {
 renderProjects();
 wireProjectFilters();
 renderBadges();
-
-// Contact form -> opens a pre-filled email (static site, no backend).
-const contactForm = document.querySelector(".contact-form");
-if (contactForm) {
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const data = new FormData(contactForm);
-    const name = (data.get("name") || "").toString().trim();
-    const email = (data.get("email") || "").toString().trim();
-    const message = (data.get("message") || "").toString().trim();
-    const subject = encodeURIComponent(`Portfolio enquiry from ${name || "a visitor"}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
-    const status = contactForm.querySelector(".form-status");
-    window.location.href = `mailto:tanmoycuat@gmail.com?subject=${subject}&body=${body}`;
-    if (status) status.textContent = "Opening your email app…";
-  });
-}
