@@ -132,14 +132,14 @@ const BADGES = [
     issuer: "Google Cloud",
     imageSrc: "assets/badge-google-generative-ai-leader.png",
     imageAlt: "Google Cloud Generative AI Leader certification badge",
-    credentialUrl: "https://www.credly.com/earner/dashboard/home",
+    credentialUrl: "https://www.credly.com/earner/earned/badge/e98f913d-35d0-40c0-8991-f3d5b24cab4b",
   },
   {
     title: "Microsoft Pro Badge: GitHub Copilot",
     issuer: "Microsoft",
     imageSrc: "assets/badge-github-copilot-pro.png",
     imageAlt: "GitHub Copilot Pro Badge proficient badge",
-    credentialUrl: "https://www.credly.com/earner/dashboard/home",
+    credentialUrl: "https://www.credly.com/earner/earned/badge/caaf106a-c6e0-4a12-b070-55d3eaca7a9a",
   },
 ];
 
