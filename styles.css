@@ -393,6 +393,7 @@ h1 {
 .timeline-item div > p:last-child { max-width: 44rem; margin-bottom: 0; color: var(--cp-text-muted); }
 
 .section-work { position: relative; }
+.section-work .section-heading { grid-column: 2 / -1; }
 .project-list { border-top: 1px solid var(--cp-border-strong); }
 .project { padding: 2.2rem 0; display: grid; grid-template-columns: 2rem 1fr minmax(9rem, 0.3fr); gap: 1.5rem; border-bottom: 1px solid var(--cp-border); }
 .project-index { color: var(--cp-accent); font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; }
@@ -633,7 +634,7 @@ h1 {
 .button-ghost:hover, .button-ghost:focus-visible { border-color: var(--cp-accent); color: var(--cp-accent); }
 
 /* Project filters */
-.project-filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+.project-filters { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.6rem; margin-bottom: 2rem; }
 .filter-pill {
   padding: 0.5rem 1.1rem;
   border-radius: 999px;
