@@ -96,7 +96,11 @@ const PROJECTS = [
     type: "Enterprise data platform",
     title: "Nordic Advisory Analytics",
     description:
-      "Architected a Microsoft Fabric platform spanning Sweden, Finland, and Norway, with governed semantic models and a unified reporting layer.",
+      "Architected a Microsoft Fabric platform spanning Sweden, Finland, and Norway with governed semantic models and a unified reporting layer.",
+    challenge:
+      "Advisory data was fragmented across countries, sources, and reporting standards, creating inconsistent executive views.",
+    impact:
+      "Delivered a governed Nordic data model and single source of truth that improved data quality and reporting efficiency.",
     categories: ["data-platform"],
     tags: ["Microsoft Fabric", "Lakehouse", "Power BI"],
   },
@@ -104,7 +108,11 @@ const PROJECTS = [
     type: "AI-assisted valuation",
     title: "Norway Valuation Model",
     description:
-      "Designed a Rent Roll Agent that extracts, validates, and interprets property data from spreadsheets, PDFs, and conversations.",
+      "Designed and implemented a Rent Roll Agent integrated with the valuation platform to standardize Nordic report outputs.",
+    challenge:
+      "Valuation teams relied on manual extraction from mixed formats including Excel, PDFs, and conversational inputs.",
+    impact:
+      "Automated extraction and validation to improve consistency, speed, and analyst confidence across valuation workflows.",
     categories: ["ai-agents", "documents"],
     tags: ["Azure AI Foundry", "OpenAI", "Python"],
   },
@@ -112,7 +120,11 @@ const PROJECTS = [
     type: "Financial controls",
     title: "Project Overmind",
     description:
-      "Built an AI workflow for accrual validation, VAT compliance, anomaly detection, and actionable month-end insights.",
+      "Built an AI financial control workflow for accrual validation, VAT checks, anomaly detection, and month-end intelligence.",
+    challenge:
+      "Manual month-end review was slow and error-prone across multiple accounting sources and posting patterns.",
+    impact:
+      "Reduced manual review effort by surfacing timing errors, posting inconsistencies, and material exceptions earlier.",
     categories: ["ai-agents", "automation"],
     tags: ["Agentic AI", "Finance", "Automation"],
   },
@@ -120,7 +132,11 @@ const PROJECTS = [
     type: "Document intelligence",
     title: "Contract Processing Automation",
     description:
-      "Automated clause extraction, risk analysis, summarization, and document generation through secure AI-enabled workflows.",
+      "Automated clause extraction, risk analysis, summarization, and generation through secure AI-enabled workflows.",
+    challenge:
+      "Contract review throughput was constrained by repetitive, manual analysis and inconsistent extraction quality.",
+    impact:
+      "Cut AI document processing time by 75% and reduced average input tokens by 78% without reducing accuracy.",
     categories: ["documents", "automation"],
     tags: ["OpenAI", "Next.js", "REST APIs"],
   },
@@ -172,7 +188,17 @@ function renderProjects() {
       <article class="project-card" data-categories="${project.categories.join(" ")}">
         <p class="project-type">${project.type}</p>
         <h3>${project.title}</h3>
-        <p>${project.description}</p>
+        <p class="project-summary">${project.description}</p>
+        <div class="project-insight-grid">
+          <div class="project-insight">
+            <p class="project-label">Challenge</p>
+            <p>${project.challenge}</p>
+          </div>
+          <div class="project-insight">
+            <p class="project-label">Impact</p>
+            <p>${project.impact}</p>
+          </div>
+        </div>
         <div class="project-chips">${chips}</div>
       </article>`;
   }).join("");
