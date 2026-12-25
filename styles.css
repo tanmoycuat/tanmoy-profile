@@ -199,8 +199,9 @@ h1 {
 .hero-reflection {
   max-width: 42rem;
   margin: 0.9rem 0 0;
-  color: var(--cp-text-muted);
-  font-size: 0.98rem;
+  color: var(--cp-text-soft);
+  font-size: clamp(0.98rem, 1.2vw, 1.06rem);
+  line-height: 1.6;
 }
 
 .hero-actions { margin-top: 2rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
