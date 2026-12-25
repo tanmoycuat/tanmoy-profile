@@ -393,7 +393,13 @@ h1 {
 .timeline-item div > p:last-child { max-width: 44rem; margin-bottom: 0; color: var(--cp-text-muted); }
 
 .section-work { position: relative; }
-.section-work .section-heading { grid-column: 2 / -1; }
+.section-work .section-heading,
+.section-work .project-filters,
+.section-work .project-grid { grid-column: 2 / -1; }
+.section-work .section-heading h2 {
+  font-size: clamp(2rem, 4vw, 4.4rem);
+  overflow-wrap: anywhere;
+}
 .project-list { border-top: 1px solid var(--cp-border-strong); }
 .project { padding: 2.2rem 0; display: grid; grid-template-columns: 2rem 1fr minmax(9rem, 0.3fr); gap: 1.5rem; border-bottom: 1px solid var(--cp-border); }
 .project-index { color: var(--cp-accent); font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; }
