@@ -358,12 +358,6 @@ h1 {
 .timeline-item h3 { margin: 0; font-size: clamp(1.3rem, 2vw, 1.8rem); }
 .timeline-company { margin: 0.25rem 0 1rem; font-weight: 600; }
 .timeline-item div > p:last-child { max-width: 44rem; margin-bottom: 0; color: var(--cp-text-muted); }
-.certification-list {
-  margin: 0 0 1rem;
-  padding-left: 1.1rem;
-  color: var(--cp-text-muted);
-}
-.certification-list li { margin-bottom: 0.4rem; }
 
 .section-work { position: relative; }
 .project-list { border-top: 1px solid var(--cp-border-strong); }
@@ -380,7 +374,7 @@ h1 {
   margin-top: 4rem;
   padding: 2rem;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem;
   background: var(--cp-surface);
   border: 1px solid var(--cp-border);
@@ -445,6 +439,7 @@ h1 {
   .expertise-grid { grid-template-columns: 1fr; }
   .expertise-grid article { min-height: auto; }
   .expertise-grid h3 { margin-bottom: 2rem; }
+  .impact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 720px) {
